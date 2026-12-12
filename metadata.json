@@ -1,0 +1,6 @@
+{
+  "name": "Fișă Auto-Reflecție Multimedia VII",
+  "description": "Fișă interactivă de auto-reflecție și mentorat Socratic AI pentru Informatică și TIC, Clasa a VII-a – Unitatea 2: Editorul multimedia, cu Mod Sprijin CES și export PDF A4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

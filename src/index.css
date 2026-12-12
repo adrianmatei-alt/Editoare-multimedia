@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-sheet: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-hairline: #e2e8f0;
+  --border-input: #cbd5e1;
+  --accent-primary: #3730a3;
+  --accent-primary-hover: #312e81;
+  --accent-tint: #eef2ff;
+  --accent-cyan: #0e7490;
+  --status-done-text: #047857;
+  --status-done-bg: #ecfdf5;
+  --status-done-border: #a7f3d0;
+  --status-pending-text: #b45309;
+  --status-pending-bg: #fffbeb;
+  --status-pending-border: #fde68a;
+  --status-error: #dc2626;
+  --status-error-bg: #fef2f2;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --body-size: 16px;
+  --line-height-body: 1.6;
+  --letter-spacing-body: normal;
+}
+
+body.ces-mode {
+  --bg-canvas: #f6f1e7;
+  --bg-sheet: #fdfbf7;
+  --bg-subtle: #f3ece0;
+  --text-main: #171717;
+  --text-secondary: #262626;
+  --text-muted: #525252;
+  --border-hairline: #d6cfc2;
+  --border-input: #a8a29e;
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-tint: #eff6ff;
+  --font-display: 'Lexend', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Lexend', 'DM Sans', sans-serif;
+  --body-size: 17.5px;
+  --line-height-body: 1.85;
+  --letter-spacing-body: 0.03em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sheet styling using explicit hex/var colors safe for html2canvas PDF capture */
+.worksheet-surface {
+  background-color: var(--bg-sheet);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-main);
+}
+
+.worksheet-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.worksheet-input {
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-input);
+  color: var(--text-main);
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.worksheet-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.14);
+}
+
+.worksheet-input.has-error {
+  border-color: var(--status-error);
+  background-color: var(--status-error-bg);
+}
+
+.btn-primary-action {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary-action:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.btn-primary-action:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-primary-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary-action {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border-input);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary-action:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--accent-primary);
+}
+
+.btn-ces-toggle {
+  border: 1.5px solid var(--accent-primary);
+  background-color: var(--accent-tint);
+  color: var(--accent-primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.ces-mode .btn-ces-toggle {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Clean PDF export surface overrides (avoids any oklch colors during html2canvas capture) */
+.exporting-pdf {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 24px !important;
+}
+
+.exporting-pdf .no-export {
+  display: none !important;
+}
+
+.pdf-text-mirror {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 42px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
